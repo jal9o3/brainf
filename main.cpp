@@ -61,7 +61,7 @@ void interpret_brainfuck(string source_code)
         }
         else if (command == '.')
         {
-            cout << (char)tape[pointer];
+            cout << (char) tape[pointer] << flush;
         }
         else if (command == ',')
         {
@@ -89,15 +89,28 @@ void interpret_brainfuck(string source_code)
 
 int main(int argc, char *argv[])
 {
-    // Read file specified in command line
-    string source_line, source_code;
-    ifstream SourceFile(argv[1]);
-    while (getline(SourceFile, source_line))
+    // Enter REPL if no file specified
+    if (argc == 1)
     {
-        cout << source_line << endl;
-        source_code.append(source_line);
+        string source_line;
+        while (1)
+        {
+            cout << "> ";
+            cin >> source_line;
+            interpret_brainfuck(source_line);
+        }
     }
-    interpret_brainfuck(source_code);
+    else
+    {
+        // Read file specified in command line
+        string source_line, source_code;
+        ifstream SourceFile(argv[1]);
+        while (getline(SourceFile, source_line))
+        {
+            source_code.append(source_line);
+        }
+        interpret_brainfuck(source_code);
 
-    return 0;
+        return 0;
+    }
 }
